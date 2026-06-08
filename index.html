@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Pest Control Services</title>
+    <style>
+        :root { --bg: #f8f9fa; --text: #1a1a1a; --accent: #2563eb; --call: #16a34a; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 80px; }
+        .container { max-width: 600px; margin: 0 auto; padding: 2rem 1rem; }
+        h1 { font-size: 1.8rem; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+        p { color: #4a4a4a; margin-bottom: 1.5rem; }
+        .badge { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; margin-bottom: 1rem; }
+        .cta-box { background: #fff; padding: 1.5rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); text-align: center; margin-bottom: 2rem; }
+        .btn-call { display: inline-block; background: var(--call); color: #fff; font-size: 1.25rem; font-weight: 700; padding: 1rem 2rem; border-radius: 50px; text-decoration: none; box-shadow: 0 4px 6px rgba(22,163,74,0.3); transition: transform 0.1s; }
+        .btn-call:active { transform: scale(0.98); }
+        ul { list-style: none; margin-bottom: 2rem; }
+        ul li { padding: 0.75rem 0; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; gap: 0.75rem; }
+        ul li::before { content: "✓"; color: var(--call); font-weight: bold; }
+        footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #e5e7eb; font-size: 0.7rem; color: #666; line-height: 1.4; }
+        .sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; padding: 0.75rem 1rem; border-top: 1px solid #e5e7eb; display: flex; justify-content: center; box-shadow: 0 -4px 12px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <span class="badge">RESIDENTIAL SERVICE</span>
+        <h1>Stop Pests Before They Spread</h1>
+        <p>Connect with licensed, local experts in your area. Fast, reliable solutions for ants, rodents, spiders, and more.</p>
+        
+        <div class="cta-box">
+            <p style="margin-bottom: 0.5rem; font-weight: 500;">Speak to a Specialist Now</p>
+            <a href="#" id="call-btn" class="btn-call">📞 Call: <span id="phone">Loading...</span></a>
+        </div>
+
+        <ul>
+            <li>Licensed & Insured Local Technicians</li>
+            <li>Ants, Roaches, Mice & Rodents</li>
+            <li>Family & Pet-Safe Treatments</li>
+            <li>Serving Homes, Apartments & Townhouses</li>
+        </ul>
+
+        <footer>
+            <p><strong>Disclaimer:</strong> This site is a free service to assist homeowners in connecting with local service providers. All contractors/providers are independent and this site does not warrant or guarantee any work performed. It is the responsibility of the homeowner to verify that the hired contractor furnishes the necessary license and insurance required for the work being performed. All persons depicted in a photo or video are actors or models and not contractors listed on this site.</p>
+        </footer>
+    </div>
+
+    <div class="sticky-bar">
+        <a href="#" id="call-btn-mobile" class="btn-call" style="width: 100%; text-align: center;">📞 Call: <span id="phone-mobile">Loading...</span></a>
+    </div>
+
+    <script>
+        // Dynamic Number Insertion
+        const params = new URLSearchParams(window.location.search);
+        const targetNum = params.get('num') || '855-220-0752';
+        
+        document.getElementById('phone').textContent = targetNum;
+        document.getElementById('phone-mobile').textContent = targetNum;
+        
+        const callLink = 'tel:' + targetNum.replace(/\D/g, '');
+        document.getElementById('call-btn').href = callLink;
+        document.getElementById('call-btn-mobile').href = callLink;
+    </script>
+</body>
+</html>
